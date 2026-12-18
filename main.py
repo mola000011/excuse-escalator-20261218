@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""The Funniest Excuse for Missing a Meeting.
+"""Entry: The Funniest Excuse for Missing a Meeting (v2).
 
-One sentence, twenty words. The excuse escalates in three steps —
-alarm, Wi-Fi, cat — each more absurd than the last, still sayable
-out loud in a meeting. No believability meter, no second sentence:
-the brief asks for one sentence only, so the text ends at the period.
+Writes the final one-sentence excuse (20 words, 115 chars) plus a
+trailing newline to /output/entry.txt. Stdlib only, no arguments,
+works from any working directory.
 """
 
+import os
+
 TEXT = "Sorry I missed the meeting: my alarm overslept, my Wi-Fi joined a monastery, and my cat filed a calendar complaint."
+# Exactly one sentence, exactly 20 words; do not add or remove words,
+# do not change punctuation — the text above is the final v2 verbatim.
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write(TEXT + "\n")
 
 if __name__ == "__main__":
-    print(TEXT)
+    main()
